@@ -10,10 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
+  :root { --accent: #ffd97a; --bg: #070b1d; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body {
-    margin: 0; overflow: hidden; background: #070b1d; color: #f3ead8;
+    margin: 0; overflow: hidden; background: var(--bg); color: #f3ead8;
     font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
     padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
     user-select: none; -webkit-user-select: none;
@@ -42,15 +43,15 @@
   #xpFill { background: linear-gradient(90deg,#38e1c6,#7ef0ff); width: 0%; }
   .bar-num { font-size: 12px; font-weight: 700; min-width: 52px; text-align: left; direction: ltr; }
   #midHud { margin-inline: auto; text-align: center; }
-  #waveText { font-family: "Lalezar",sans-serif; font-size: 22px; line-height: 1; color: #ffd97a; white-space: nowrap; }
+  #waveText { font-family: "Lalezar",sans-serif; font-size: 22px; line-height: 1; color: var(--accent); white-space: nowrap; }
   #subHud { font-size: 12px; opacity: .9; margin-top: 3px; white-space: nowrap; }
   #subHud b { color: #fff; }
-  #goldHud { color: #ffd97a; font-weight: 700; }
+  #goldHud { color: var(--accent); font-weight: 700; }
   #hudBtns { display: flex; gap: 8px; pointer-events: auto; }
   .icon-btn {
     width: 44px; height: 44px; min-height: 44px; border-radius: 14px; cursor: pointer;
     background: rgba(10,14,38,.62); border: 1px solid rgba(255,196,86,.25);
-    color: #ffd97a; display: grid; place-items: center; backdrop-filter: blur(6px);
+    color: var(--accent); display: grid; place-items: center; backdrop-filter: blur(6px);
   }
   .icon-btn:active { transform: scale(.94); }
   .icon-btn svg { width: 20px; height: 20px; }
@@ -68,7 +69,7 @@
   #combo {
     position: absolute; top: calc(134px + env(safe-area-inset-top,0px)); right: 50%;
     transform: translateX(50%); z-index: 5; pointer-events: none;
-    font-family: "Lalezar",sans-serif; font-size: 24px; color: #ffd97a;
+    font-family: "Lalezar",sans-serif; font-size: 24px; color: var(--accent);
     text-shadow: 0 2px 14px rgba(255,170,0,.55); opacity: 0; transition: opacity .25s;
   }
   #banner { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; pointer-events: none; text-align: center; }
@@ -79,7 +80,7 @@
     22% { transform: scale(1); } 80% { opacity: 1; }
     100% { opacity: 0; transform: scale(1.02) translateY(-8px); }
   }
-  #bannerTitle { font-family: "Lalezar",sans-serif; font-size: clamp(42px,11vw,84px); line-height: 1.05; color: #ffd97a; text-shadow: 0 4px 30px rgba(255,170,0,.45),0 2px 0 #7a4b00; }
+  #bannerTitle { font-family: "Lalezar",sans-serif; font-size: clamp(42px,11vw,84px); line-height: 1.05; color: var(--accent); text-shadow: 0 4px 30px rgba(255,170,0,.45),0 2px 0 #7a4b00; }
   #bannerSub { font-size: clamp(15px,3.6vw,20px); font-weight: 600; text-shadow: 0 2px 12px #000; }
 
   /* ---------- أزرار اللعب ---------- */
@@ -118,12 +119,19 @@
   .panel::-webkit-scrollbar { display: none; }
   h1.title {
     font-family: "Lalezar",sans-serif; font-weight: 400; margin: 0;
-    font-size: clamp(44px,11vw,72px); line-height: 1.1; color: #ffd97a;
+    font-size: clamp(44px,11vw,72px); line-height: 1.1; color: var(--accent);
     text-shadow: 0 4px 34px rgba(255,170,0,.4),0 2px 0 #7a4b00;
   }
-  h2.title { font-family: "Lalezar",sans-serif; font-weight: 400; margin: 0 0 4px; font-size: clamp(32px,8vw,48px); color: #ffd97a; line-height: 1.15; }
+  h2.title { font-family: "Lalezar",sans-serif; font-weight: 400; margin: 0 0 4px; font-size: clamp(32px,8vw,48px); color: var(--accent); line-height: 1.15; }
   h3.sec { font-family: "Lalezar",sans-serif; font-weight: 400; margin: 20px 0 9px; font-size: 23px; color: #ffe9b0; text-align: right; }
   .tagline { margin: 6px auto 0; max-width: 52ch; font-size: clamp(14px,3.8vw,16.5px); line-height: 1.75; color: #e9dfc9; }
+  #announce {
+    display: none; margin: 14px auto 0; max-width: 56ch;
+    background: rgba(255,196,86,.14); border: 1px solid rgba(255,196,86,.5);
+    border-radius: 14px; padding: 9px 16px; font-size: 14.5px; font-weight: 700;
+    line-height: 1.7; color: #ffe9b0;
+  }
+  #announce.on { display: block; }
   .save-bar {
     display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px;
   }
@@ -160,10 +168,10 @@
   .pick .st { font-size: 11px; color: #7ef0ff; display: block; margin-top: 3px; line-height: 1.5; }
   .pick .cost {
     display: inline-block; margin-top: 6px; background: rgba(255,196,86,.18);
-    border: 1px solid rgba(255,196,86,.55); color: #ffd97a; border-radius: 999px;
+    border: 1px solid rgba(255,196,86,.55); color: var(--accent); border-radius: 999px;
     padding: 2px 12px; font-size: 12.5px; font-weight: 700;
   }
-  .pick .mode-ico { font-size: 30px; line-height: 1.2; display: block; color: #ffd97a; font-family: "Lalezar",sans-serif; }
+  .pick .mode-ico { font-size: 30px; line-height: 1.2; display: block; color: var(--accent); font-family: "Lalezar",sans-serif; }
   .pick .mode-ico svg { width: 34px; height: 34px; }
 
   .diff-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
@@ -178,7 +186,7 @@
   .big-btn {
     display: inline-block; margin-top: 20px; min-height: 58px; padding: 12px 46px;
     border: none; border-radius: 999px; cursor: pointer;
-    background: linear-gradient(180deg,#ffd97a,#f5a623); color: #4a2c00;
+    background: linear-gradient(180deg,var(--accent),#f5a623); color: #4a2c00;
     font-family: "Lalezar",sans-serif; font-size: 26px; line-height: 1.2;
     box-shadow: 0 10px 30px rgba(245,166,35,.4), inset 0 1px 0 #fff8; transition: transform .12s;
   }
@@ -198,7 +206,7 @@
     border-bottom-width: 2.5px; border-radius: 6px; padding: 0 7px; font-family: inherit; font-size: 11.5px;
   }
   details.how { margin-top: 16px; text-align: right; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 14px; padding: 10px 14px; }
-  details.how summary { cursor: pointer; font-weight: 700; color: #ffd97a; min-height: 28px; }
+  details.how summary { cursor: pointer; font-weight: 700; color: var(--accent); min-height: 28px; }
   details.how p { font-size: 13.5px; line-height: 1.85; color: #d9d2bd; margin: 8px 0 2px; }
 
   /* متجر التطويرات الدائمة */
@@ -213,7 +221,7 @@
   .buy-btn {
     margin-top: 7px; min-height: 44px; border-radius: 999px; cursor: pointer;
     border: 1.5px solid rgba(255,196,86,.6); background: rgba(255,196,86,.15);
-    color: #ffd97a; font-family: inherit; font-weight: 700; font-size: 14.5px;
+    color: var(--accent); font-family: inherit; font-weight: 700; font-size: 14.5px;
   }
   .buy-btn:disabled { opacity: .38; cursor: default; }
 
@@ -254,17 +262,17 @@
   .card.t1 { border-color: rgba(96,180,255,.75); box-shadow: 0 0 18px rgba(80,160,255,.18); } .card.t1 .ico { color: #7ec3ff; background: rgba(96,180,255,.15); } .card.t1 .tier { color: #7ec3ff; }
   .card.t2 { border-color: rgba(190,110,255,.85); box-shadow: 0 0 22px rgba(170,90,255,.28); } .card.t2 .ico { color: #d3a6ff; background: rgba(190,110,255,.16); } .card.t2 .tier { color: #d3a6ff; }
   .card.t3 { border-color: #ffc456; box-shadow: 0 0 30px rgba(255,180,40,.45); background: linear-gradient(170deg, rgba(255,196,86,.22), rgba(255,255,255,.04)); }
-  .card.t3 .ico { color: #ffd97a; background: rgba(255,196,86,.2); } .card.t3 .tier { color: #ffd97a; }
+  .card.t3 .ico { color: var(--accent); background: rgba(255,196,86,.2); } .card.t3 .tier { color: var(--accent); }
   #rerollBtn {
     margin-top: 15px; min-height: 46px; padding: 8px 26px; border-radius: 999px; cursor: pointer;
-    background: transparent; border: 1.5px dashed rgba(255,217,122,.55); color: #ffd97a;
+    background: transparent; border: 1.5px dashed rgba(255,217,122,.55); color: var(--accent);
     font-family: inherit; font-size: 14.5px; font-weight: 700;
   }
   #rerollBtn:disabled { opacity: .35; cursor: default; }
 
   .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 18px; }
   .stats div { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 14px; padding: 12px 6px; }
-  .stats .v { font-family: "Lalezar",sans-serif; font-size: 28px; color: #ffd97a; line-height: 1.1; direction: ltr; }
+  .stats .v { font-family: "Lalezar",sans-serif; font-size: 28px; color: var(--accent); line-height: 1.1; direction: ltr; }
   .stats .k { font-size: 12px; opacity: .8; margin-top: 2px; }
 
   #toast {
@@ -350,8 +358,9 @@
   <!-- القائمة الرئيسية -->
   <div class="overlay on" id="menuOv">
     <div class="panel">
-      <h1 class="title">أستا ونجوم الليل</h1>
-      <p class="tagline">الظلال سرقت نجوم السما وخبّتها في الضلمة. اختار شخصيتك وطور اللعب، اجمع الذهب والبلورات، طوّر قدراتك، ورجّع النجوم.</p>
+      <h1 class="title" id="menuTitle">أستا ونجوم الليل</h1>
+      <p class="tagline" id="menuSubtitle">الظلال سرقت نجوم السما وخبّتها في الضلمة. اختار شخصيتك وطور اللعب، اجمع الذهب والبلورات، طوّر قدراتك، ورجّع النجوم.</p>
+      <div id="announce" role="status"></div>
       <div class="save-bar" id="saveBar"></div>
 
       <h3 class="sec">الشخصية</h3>
@@ -495,6 +504,164 @@ function rand(a, b) { return a + Math.random() * (b - a); }
 function dist2(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
 function fmtTime(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 function fmtNum(n) { return Math.floor(n).toLocaleString("en-US"); }
+/* ============================================================
+   إعدادات اللعبة القابلة للتحكم من لوحة التحكم الخارجية.
+   اللعبة منشورة كملف index.html واحد على GitHub Pages، ولوحة
+   التحكم بتكتب ملف game-config.json جنبها في نفس الـ repo.
+   عند التحميل بنقرأ الملف ده وندمجه فوق الافتراضي المدمج هنا؛
+   لو الملف مش موجود أو فيه غلط، اللعبة بتكمل بالافتراضي عادي.
+   مفاتيح الشخصيات: asta, luna, barq, sakhr, nada, shadow
+   مفاتيح الأطوار: story, endless, gold, survival, bossrush, nightmare
+   ============================================================ */
+var GAME_CONFIG_DEFAULT = {
+  "version": 1,
+  "texts": {
+    "title": "أستا ونجوم الليل",
+    "subtitle": "الظلال سرقت نجوم السما وخبّتها في الضلمة. اختار شخصيتك وطور اللعب، اجمع الذهب والبلورات، طوّر قدراتك، ورجّع النجوم.",
+    "announcement": ""
+  },
+  "colors": { "accent": "#ffd97a", "background": "#070b1d" },
+  "economy": {
+    "goldMultiplier": 1,
+    "startingGold": 0,
+    "characterPrices": { "asta": 0, "luna": 350, "barq": 500, "sakhr": 650, "nada": 800, "shadow": 1400 },
+    "shopPriceMultiplier": 1
+  },
+  "difficulty": {
+    "enemyHealthMultiplier": 1,
+    "enemySpeedMultiplier": 1,
+    "enemyDamageMultiplier": 1,
+    "spawnRateMultiplier": 1,
+    "playerDamageMultiplier": 1,
+    "playerHealthMultiplier": 1
+  },
+  "modes": { "story": true, "endless": true, "gold": true, "survival": true, "bossrush": true, "nightmare": true },
+  "characters": { "asta": true, "luna": true, "barq": true, "sakhr": true, "nada": true, "shadow": true },
+  "events": { "doubleGold": false }
+};
+var CFG = JSON.parse(JSON.stringify(GAME_CONFIG_DEFAULT));
+function cfgNum(v, fallback, min, max) {
+  v = parseFloat(v);
+  if (!isFinite(v)) return fallback;
+  return clamp(v, min, max);
+}
+function cfgInt(v, fallback, min, max) { return Math.round(cfgNum(v, fallback, min, max)); }
+function cfgStr(v, fallback, allowEmpty) {
+  if (typeof v !== "string") return fallback;
+  v = v.slice(0, 400);
+  if (!allowEmpty && !v.trim()) return fallback;
+  return v;
+}
+function cfgColor(v, fallback) {
+  if (typeof v !== "string") return fallback;
+  v = v.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(v)) return v.toLowerCase();
+  if (/^#[0-9a-fA-F]{3}$/.test(v))
+    return ("#" + v[1] + v[1] + v[2] + v[2] + v[3] + v[3]).toLowerCase();
+  return fallback;
+}
+function cfgSection(remote, key) {
+  var v = remote && typeof remote === "object" ? remote[key] : null;
+  return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+}
+function mergeGameConfig(remote) {
+  var d = GAME_CONFIG_DEFAULT;
+  var out = JSON.parse(JSON.stringify(d));
+  if (!remote || typeof remote !== "object" || Array.isArray(remote)) return out;
+  var texts = cfgSection(remote, "texts"), colors = cfgSection(remote, "colors");
+  var eco = cfgSection(remote, "economy"), dif = cfgSection(remote, "difficulty");
+  var modes = cfgSection(remote, "modes"), chars = cfgSection(remote, "characters");
+  var events = cfgSection(remote, "events"), prices = cfgSection(eco, "characterPrices");
+  out.texts.title = cfgStr(texts.title, d.texts.title, false);
+  out.texts.subtitle = cfgStr(texts.subtitle, d.texts.subtitle, false);
+  out.texts.announcement = cfgStr(texts.announcement, "", true);
+  out.colors.accent = cfgColor(colors.accent, d.colors.accent);
+  out.colors.background = cfgColor(colors.background, d.colors.background);
+  out.economy.goldMultiplier = cfgNum(eco.goldMultiplier, 1, 0, 100);
+  out.economy.startingGold = cfgInt(eco.startingGold, 0, 0, 10000000);
+  out.economy.shopPriceMultiplier = cfgNum(eco.shopPriceMultiplier, 1, 0, 100);
+  Object.keys(d.economy.characterPrices).forEach(function (id) {
+    out.economy.characterPrices[id] =
+      cfgInt(prices[id], d.economy.characterPrices[id], 0, 10000000);
+  });
+  Object.keys(d.difficulty).forEach(function (k) {
+    out.difficulty[k] = cfgNum(dif[k], 1, 0.05, 50);
+  });
+  Object.keys(d.modes).forEach(function (id) { out.modes[id] = modes[id] !== false; });
+  Object.keys(d.characters).forEach(function (id) { out.characters[id] = chars[id] !== false; });
+  /* حماية: ماينفعش كل الشخصيات أو كل الأطوار تتقفل */
+  if (!Object.keys(out.characters).some(function (id) { return out.characters[id]; }))
+    out.characters.asta = true;
+  if (!Object.keys(out.modes).some(function (id) { return out.modes[id]; }))
+    out.modes.story = true;
+  out.events.doubleGold = events.doubleGold === true;
+  return out;
+}
+function goldEffMul() {
+  return CFG.economy.goldMultiplier * (CFG.events.doubleGold ? 2 : 1);
+}
+function shadeHex(hex, f) {
+  var n = parseInt(hex.slice(1), 16);
+  var r = clamp(Math.round(((n >> 16) & 255) * f), 0, 255);
+  var g = clamp(Math.round(((n >> 8) & 255) * f), 0, 255);
+  var b = clamp(Math.round((n & 255) * f), 0, 255);
+  return "rgb(" + r + "," + g + "," + b + ")";
+}
+function applyGameConfig(remote) {
+  CFG = mergeGameConfig(remote);
+  document.title = CFG.texts.title;
+  $("menuTitle").textContent = CFG.texts.title;
+  $("menuSubtitle").textContent = CFG.texts.subtitle;
+  var ann = $("announce");
+  ann.textContent = CFG.texts.announcement;
+  ann.classList.toggle("on", !!CFG.texts.announcement.trim());
+  document.documentElement.style.setProperty("--accent", CFG.colors.accent);
+  document.documentElement.style.setProperty("--bg", CFG.colors.background);
+  CHARACTERS.forEach(function (ch) {
+    if (CFG.economy.characterPrices[ch.id] !== undefined)
+      ch.cost = CFG.economy.characterPrices[ch.id];
+  });
+  /* ذهب البداية: مرة واحدة بس لكل جهاز، للاعبين الجدد */
+  if (!SAVE.startGoldGiven) {
+    SAVE.startGoldGiven = true;
+    if (CFG.economy.startingGold > SAVE.gold) SAVE.gold = CFG.economy.startingGold;
+    persist(true);
+  }
+  /* لو الشخصية/الطور المختارين اتخفوا، اختار أول واحد ظاهر */
+  if (CFG.characters[chosenChar] === false) {
+    for (var i = 0; i < CHARACTERS.length; i++)
+      if (CFG.characters[CHARACTERS[i].id] !== false) { chosenChar = CHARACTERS[i].id; break; }
+    SAVE.char = chosenChar; persist(true);
+  }
+  if (CFG.modes[chosenMode] === false) {
+    for (var j = 0; j < MODES.length; j++)
+      if (CFG.modes[MODES[j].id] !== false) { chosenMode = MODES[j].id; break; }
+    SAVE.mode = chosenMode; persist(true);
+  }
+  if (G && G.state === "menu") {
+    G.ch = charById(chosenChar);
+    G.p = freshPlayer(G.ch);
+    G.mode = modeById(chosenMode);
+  }
+  renderMenu();
+  renderShop();
+  window.ASTA_GAME_CONFIG = CFG;
+}
+function loadGameConfig() {
+  try {
+    if (!window.fetch) return;
+    fetch("./game-config.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (remote) {
+        if (remote && typeof remote === "object" && !Array.isArray(remote))
+          applyGameConfig(remote);
+      })
+      .catch(function () { /* مفيش ملف إعدادات: نكمل بالافتراضي */ });
+  } catch (e) { /* نكمل بالافتراضي */ }
+}
+window.ASTA_GAME_CONFIG = CFG;
+window.ASTA_GAME_CONFIG_DEFAULT = GAME_CONFIG_DEFAULT;
+
 
 /* ============================================================
    نظام الحفظ — كل الحفظ والتحميل في مكان واحد.
@@ -509,7 +676,7 @@ var SaveSys = (function () {
       v: 2, gold: 0, best: 0, bestWave: 0, wins: 0, runs: 0, totalKills: 0,
       chars: ["asta"], modes: ["story", "endless", "gold"],
       char: "asta", mode: "story", diff: "normal",
-      meta: {}, muted: false, zoom: 1
+      meta: {}, muted: false, zoom: 1, startGoldGiven: false
     };
   }
   function sanitize(raw) {
@@ -1578,7 +1745,7 @@ var META = [
   { id: "mluck", name: "حظ النجوم", desc: "فرصة أكبر للتطويرات الملحمية والأسطورية", max: 5, base: 150 }
 ];
 function metaLvl(id) { return SAVE.meta[id] || 0; }
-function metaCost(m) { return Math.round(m.base * Math.pow(1.65, metaLvl(m.id))); }
+function metaCost(m) { return Math.round(m.base * Math.pow(1.65, metaLvl(m.id)) * CFG.economy.shopPriceMultiplier); }
 
 /* ---------- تطويرات الجولة (فئات قوة) ---------- */
 var TIERS = [
@@ -1761,11 +1928,12 @@ if (SAVE.modes.indexOf(chosenMode) < 0) chosenMode = "story";
 if (!DIFFS[chosenDiff]) chosenDiff = "normal";
 
 function freshPlayer(ch) {
+  var maxHp = Math.max(1, Math.round((ch.hp + metaLvl("mhp") * 12) * CFG.difficulty.playerHealthMultiplier));
   var p = {
     ch: ch, x: ARENA / 2, y: ARENA / 2, vx: 0, vy: 0, r: 16, face: 1, faceScale: 1, moveAmt: 0, aimX: 1, aimY: 0, tilt: 0,
-    hp: ch.hp + metaLvl("mhp") * 12, maxHp: ch.hp + metaLvl("mhp") * 12,
+    hp: maxHp, maxHp: maxHp,
     speed: ch.speed * (1 + metaLvl("mspd") * 0.03),
-    dmg: ch.dmg * (1 + metaLvl("mdmg") * 0.06),
+    dmg: ch.dmg * (1 + metaLvl("mdmg") * 0.06) * CFG.difficulty.playerDamageMultiplier,
     fireInt: ch.fireInt, fireT: 0, shots: 1, pierce: ch.pierce || 0,
     crit: ch.crit, critDmg: 2, magnet: ch.magnet * (1 + metaLvl("mmag") * 0.14),
     dashCdMax: ch.dashCd, dashCd: 0, dashT: 0, dashDx: 1, dashDy: 0,
@@ -1927,12 +2095,12 @@ function banner(title, sub) {
 /* ---------- توليد الأعداء والموجات ---------- */
 function makeEnemy(type, x, y) {
   var t = TYPES[type];
-  var waveScale = G && !G.ambient ? (1 + (G.wave - 1) * 0.17) * G.diff.hp * G.mode.hpMul : 1;
+  var waveScale = G && !G.ambient ? (1 + (G.wave - 1) * 0.17) * G.diff.hp * G.mode.hpMul * CFG.difficulty.enemyHealthMultiplier : 1;
   var e = {
     id: enemySeq++, type: type, x: x, y: y, vx: 0, vy: 0, kx: 0, ky: 0,
     r: t.r, hp: t.hp * waveScale, maxHp: t.hp * waveScale,
-    sp: t.sp * (G && !G.ambient ? 1 + Math.min(0.35, (G.wave - 1) * 0.022) : 1) * rand(0.9, 1.1),
-    dmg: t.dmg * (G && !G.ambient ? (G.mode.dmgMul || 1) : 1),
+    sp: t.sp * (G && !G.ambient ? (1 + Math.min(0.35, (G.wave - 1) * 0.022)) * CFG.difficulty.enemySpeedMultiplier : 1) * rand(0.9, 1.1),
+    dmg: t.dmg * (G && !G.ambient ? (G.mode.dmgMul || 1) * CFG.difficulty.enemyDamageMultiplier : 1),
     xp: t.xp, score: t.score, gold: t.gold, color: t.color, dark: t.dark,
     spawnT: 0.38, flash: 0, phase: rand(0, TAU), face: 1, faceScale: 1, animP: rand(0, 4), shootT: rand(1.2, 2.4), orbCd: 0,
     mode: "chase", modeT: rand(2.6, 3.6), chargeDx: 0, chargeDy: 0, ambientA: 0,
@@ -1945,8 +2113,8 @@ function makeEnemy(type, x, y) {
     e.name = kind.name; e.color = kind.color; e.dark = kind.dark; e.accent = kind.accent; e.eye = kind.eye;
     var base = G.mode.bossRush ? 650 + G.bossCount * 620
       : G.wave <= 5 ? 720 : 1650 + Math.max(0, G.wave - 10) * 260;
-    e.hp = e.maxHp = base * G.diff.hp * G.mode.hpMul;
-    e.sp = G.wave >= 10 || G.bossCount >= 3 ? 72 : 62;
+    e.hp = e.maxHp = base * G.diff.hp * G.mode.hpMul * CFG.difficulty.enemyHealthMultiplier;
+    e.sp = (G.wave >= 10 || G.bossCount >= 3 ? 72 : 62) * CFG.difficulty.enemySpeedMultiplier;
     e.gold = 120 + G.bossCount * 60 + Math.max(0, G.wave - 5) * 12;
   } else if (G && !G.ambient && G.wave >= 3) {
     var eliteChance = 0.025 + G.wave * 0.004;
@@ -2033,7 +2201,7 @@ function updateSpawning(dt) {
   }
   G.spawnT -= dt;
   if (G.spawnT > 0 || G.enemies.length >= 95) return;
-  var interval = clamp(1.5 - G.wave * 0.105, 0.4, 1.5) * G.diff.spawn * G.mode.spawnMul;
+  var interval = clamp(1.5 - G.wave * 0.105, 0.4, 1.5) * G.diff.spawn * G.mode.spawnMul / CFG.difficulty.spawnRateMultiplier;
   if (bossAlive && !G.mode.bossRush) interval *= 1.9;
   if (G.waveT <= 0 && !G.mode.continuous && !G.mode.timed) interval *= 2.4;
   G.spawnT = interval * rand(0.8, 1.2);
@@ -2187,11 +2355,14 @@ function damageEnemy(e, dmg, crit, kx, ky, silent) {
   if (e.hp <= 0) killEnemy(e);
 }
 function addGold(amount, x, y) {
-  var v = Math.max(1, Math.round(amount));
+  var eff = goldEffMul();
+  var v = Math.round(amount * eff);
+  if (amount > 0 && eff > 0) v = Math.max(1, v);
   G.goldRun += v;
   SAVE.gold += v;
   persist();
-  if (x !== undefined && Math.random() < 0.5) floatText(x, y - 10, "+" + v + " ذهب", "#ffd97a", false);
+  if (x !== undefined && v > 0 && Math.random() < 0.5) floatText(x, y - 10, "+" + v + " ذهب", "#ffd97a", false);
+  return v;
 }
 function killEnemy(e) {
   var p = G.p;
@@ -3777,7 +3948,13 @@ function draw() {
   var w = view.w, h = view.h, scale = view.scale;
   ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
   var bg = ctx.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, "#0a1030"); bg.addColorStop(0.55, "#0d1538"); bg.addColorStop(1, "#070b1d");
+  if (CFG.colors.background === GAME_CONFIG_DEFAULT.colors.background) {
+    bg.addColorStop(0, "#0a1030"); bg.addColorStop(0.55, "#0d1538"); bg.addColorStop(1, "#070b1d");
+  } else {
+    bg.addColorStop(0, shadeHex(CFG.colors.background, 1.65));
+    bg.addColorStop(0.55, shadeHex(CFG.colors.background, 1.9));
+    bg.addColorStop(1, CFG.colors.background);
+  }
   ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
 
   var visW = w / scale, visH = h / scale;
@@ -4245,7 +4422,7 @@ function winRun(line) {
   if (G.state === "levelup") { setTimeout(function () { winRun(line); }, 700); return; }
   G.state = "victory";
   var bonus = Math.round((150 + G.wave * 15) * G.diff.reward * G.mode.goldMul);
-  addGold(bonus);
+  bonus = addGold(bonus);
   recordRun(true);
   $("winTitle").textContent = G.mode.id === "story" ? "رجّعت نجوم السما!" :
     G.mode.id === "gold" ? "ملك الذهب!" :
@@ -4350,6 +4527,7 @@ function renderMenu() {
   cg.innerHTML = "";
   charPreviews = [];
   CHARACTERS.forEach(function (ch, chIdx) {
+    if (CFG.characters[ch.id] === false) return;
     var owned = SAVE.chars.indexOf(ch.id) >= 0;
     var btn = document.createElement("button");
     btn.className = "pick" + (chosenChar === ch.id ? " sel" : "") + (owned ? "" : " locked");
@@ -4389,6 +4567,7 @@ function renderMenu() {
   var mg = $("modeGrid");
   mg.innerHTML = "";
   MODES.forEach(function (m) {
+    if (CFG.modes[m.id] === false) return;
     var owned = SAVE.modes.indexOf(m.id) >= 0;
     var btn = document.createElement("button");
     btn.className = "pick" + (chosenMode === m.id ? " sel" : "") + (owned ? "" : " locked");
@@ -4581,6 +4760,7 @@ $("resetBtn").addEventListener("click", function () {
 /* ---------- الحلقة الرئيسية ---------- */
 toMenu();
 renderMenu();
+loadGameConfig();
 var lastTs = performance.now();
 function loop(ts) {
   var dt = Math.min((ts - lastTs) / 1000, 0.033);
